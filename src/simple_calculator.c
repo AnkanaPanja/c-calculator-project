@@ -2,67 +2,78 @@
 
 int main()
 {
-    int choice;          // Stores the user's choice
-    float a, b, result;  // Stores numbers and result
+    int choice;
+    float num1, num2, result;
 
-    while(1)             // Runs the calculator repeatedly
+    while(1)  // Repeats the calculator
     {
-        printf("\n--- SIMPLE CALCULATOR ---\n");
-        printf("1. Addition\n");
-        printf("2. Subtraction\n");
-        printf("3. Multiplication\n");
-        printf("4. Division\n");
+        // Display calculator menu
+        printf("\n===== SIMPLE CALCULATOR =====\n");
+        printf("1. Addition (+)\n");
+        printf("2. Subtraction (-)\n");
+        printf("3. Multiplication (*)\n");
+        printf("4. Division (/)\n");
         printf("5. Exit\n");
 
-        printf("Enter your choice: ");
+        // Take user's choice
+        printf("\nEnter your choice: ");
         scanf("%d", &choice);
 
-        if(choice == 5)  // Checks exit condition
+        // Exit the calculator
+        if(choice == 5)
         {
-            printf("Calculator closed.");
-            break;       // Stops the loop
+            printf("\nThank you for using calculator!\n");
+            break;
         }
 
+        // Check whether choice is valid
         if(choice >= 1 && choice <= 4)
         {
-            printf("Enter two numbers: ");
-            scanf("%f %f", &a, &b);
+            // Take two numbers
+            printf("Enter first number: ");
+            scanf("%f", &num1);
 
-            switch(choice)  // Selects the operation
+            printf("Enter second number: ");
+            scanf("%f", &num2);
+
+            // Perform selected operation
+            switch(choice)
             {
                 case 1:
-                    result = a + b;
-                    printf("Result = %.2f", result);
+                    result = num1 + num2;
+                    printf("Result = %.2f\n", result);
                     break;
 
                 case 2:
-                    result = a - b;
-                    printf("Result = %.2f", result);
+                    result = num1 - num2;
+                    printf("Result = %.2f\n", result);
                     break;
 
                 case 3:
-                    result = a * b;
-                    printf("Result = %.2f", result);
+                    result = num1 * num2;
+                    printf("Result = %.2f\n", result);
                     break;
 
                 case 4:
-                    if(b != 0)  // Checks division by zero
+                    // Check division by zero
+                    if(num2 != 0)
                     {
-                        result = a / b;
-                        printf("Result = %.2f", result);
+                        result = num1 / num2;
+                        printf("Result = %.2f\n", result);
                     }
                     else
                     {
-                        printf("Cannot divide by zero!");
+                        printf("Error! Division by zero is not possible.\n");
                     }
                     break;
             }
         }
         else
         {
-            printf("Invalid choice!");
+            // Display error for invalid choice
+            printf("Invalid choice! Please try again.\n");
         }
     }
 
-    return 0;
+    return 0;  // End of program
 }
